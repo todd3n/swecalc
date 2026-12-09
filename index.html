@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Investeringskalkylator</title>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f1f5f4">
+<meta name="description" content="Kalkylatorer för ränta-på-ränta, bolån, budget, hyra vs äga och vardagsekonomi.">
+<title>Swecalc — kalkylatorer för ekonomi och boende</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
@@ -54,7 +56,6 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-seri
 .header{margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
 h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-.03em;line-height:1;color:var(--ink)}
-h1 em{font-style:italic;color:var(--blue)}
 .header-sub{margin-top:6px;font-size:12px;color:var(--ink-3);font-weight:300}
 .header-date{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-3);text-align:right}
 
@@ -286,6 +287,237 @@ td.muted{color:var(--ink-3)}
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
 input[type=number]{-moz-appearance:textfield}
+/* ── Refined Swecalc design ── */
+:root {
+  --bg: #f1f5f4;
+  --surface: #ffffff;
+  --surface2: #f8faf9;
+  --border: #dfe8e5;
+  --border2: #c8d5d1;
+  --ink: #172b2b;
+  --ink-2: #4d625f;
+  --ink-3: #71817e;
+  --ink-4: #bec9c6;
+  --blue: #185e58;
+  --blue-mid: #438a7d;
+  --blue-dim: #edf6f4;
+  --blue-b: #c8e1dc;
+  --green: #176247;
+  --green-mid: #32846a;
+  --green-dim: #edf7f1;
+  --green-b: #c8e6d4;
+  --amber: #825815;
+  --amber-mid: #b78025;
+  --amber-dim: #fcf6e9;
+  --amber-b: #ead9ad;
+  --violet: #54467e;
+  --violet-mid: #7565a8;
+  --violet-dim: #f4f2f9;
+  --violet-b: #ded8ee;
+  --red: #963e3e;
+  --red-mid: #c45a54;
+  --red-dim: #fbf0ef;
+  --red-b: #ebcfcc;
+  --r: 8px;
+  --r2: 14px;
+  --shadow: 0 1px 3px rgba(24, 55, 52, .045), 0 1px 2px rgba(24, 55, 52, .025);
+  --shadow-md: 0 8px 24px rgba(24, 55, 52, .07), 0 2px 6px rgba(24, 55, 52, .035);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #cce5df; color: #173d39; }
+
+.wrapper {
+  width: min(100%, 1480px);
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 30px clamp(16px, 3vw, 42px) 64px;
+}
+
+.header {
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 26px 30px;
+  border: 1px solid #174440;
+  border-bottom: 1px solid #174440;
+  border-radius: 8px;
+  background: #163f3d;
+  box-shadow: 0 2px 8px rgba(23, 59, 56, .07);
+  color: #f4faf8;
+}
+.eyebrow { margin-bottom: 9px; color: #b2d6cc; font-size: 10px; font-weight: 600; letter-spacing: .16em; }
+h1 {
+  color: #f7fbfa;
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(30px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+.header-sub { margin-top: 8px; color: rgba(236, 246, 243, .78); font-size: 13px; font-weight: 400; }
+.header-date {
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, .17);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .07);
+  color: #e1efeb;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tab-nav {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 6px;
+  border-color: var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.tab-nav-btn {
+  display: inline-flex;
+  min-height: 42px;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.tab-nav-btn.active { background: var(--blue); box-shadow: 0 2px 5px rgba(24, 94, 88, .2); color: #fff; }
+.tab-nav-btn:not(.active):hover { background: var(--blue-dim); color: var(--blue); }
+.tab-nav-btn .tic { font-size: 14px; }
+
+.main-grid { grid-template-columns: minmax(320px, 360px) minmax(0, 1fr); gap: 18px; }
+.panel { padding: 24px; border-color: var(--border); border-radius: var(--r2); box-shadow: var(--shadow-md); }
+.panel-head { gap: 11px; margin-bottom: 20px; padding-bottom: 16px; border-color: #e9efed; }
+.picon { width: 34px; height: 34px; border-radius: 10px; font-size: 15px; }
+.panel-title { color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.015em; }
+.sec-label { margin: 18px 0 10px; color: #758580; font-size: 10px; font-weight: 600; letter-spacing: .13em; }
+label { margin-bottom: 6px; color: var(--ink-2); font-size: 12px; font-weight: 500; }
+.field { margin-bottom: 12px; }
+
+input[type="number"], select, .food-manual input[type="text"] {
+  min-height: 43px;
+  border-color: #dce5e2;
+  border-radius: 8px;
+  background-color: #fbfcfc;
+  color: var(--ink);
+  font-size: 14px;
+}
+input[type="number"]:focus, select:focus, .food-manual input[type="text"]:focus {
+  border-color: var(--blue-mid);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(67, 138, 125, .14);
+}
+.pfx, .sfx { color: #74827f; }
+.ctabs { gap: 3px; padding: 4px; border-color: var(--border); background: #f0f4f3; }
+.ctab { min-height: 33px; border-radius: 6px; color: var(--ink-2); font-size: 10px; font-weight: 600; }
+.ctab.on { background: var(--blue); box-shadow: 0 1px 3px rgba(24, 94, 88, .2); }
+
+.btn {
+  min-height: 46px;
+  margin-top: 20px;
+  border-radius: 8px;
+  background: var(--blue);
+  box-shadow: 0 2px 5px rgba(24, 94, 88, .2);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.btn:hover { transform: none; background: #124b47; box-shadow: 0 4px 10px rgba(24, 94, 88, .22); }
+.btn:active { transform: translateY(1px); }
+.right-col { gap: 16px; }
+.stat-grid { gap: 11px; }
+.stat { min-height: 100px; padding: 16px 17px; border-color: var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+.stat::before { top: 15px; bottom: 15px; width: 3px; }
+.stat-label { margin-bottom: 8px; color: #71807d; font-size: 10px; font-weight: 600; letter-spacing: .075em; }
+.stat-value {
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+.stat.blue .stat-value { color: var(--blue); }
+.stat.green .stat-value { color: var(--green); }
+.stat.amber .stat-value { color: var(--amber-mid); }
+.stat.violet .stat-value { color: var(--violet-mid); }
+.stat-badge { margin-top: 8px; border-radius: 5px; font-size: 10px; font-weight: 500; }
+
+.charts-row, .loan-charts-row { gap: 14px; }
+.chart-wrap { height: 250px; }
+.chart-wrap-sm { height: 205px; }
+.tech-grid { gap: 9px; }
+.tc { padding: 13px 14px; border-color: var(--border); border-radius: 9px; background: #fbfcfc; }
+.tc-label { color: #73817e; font-size: 9px; letter-spacing: .12em; }
+.tc-val { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.table-wrap { border-color: var(--border); border-radius: 9px; }
+thead tr { border-bottom-color: var(--border); }
+thead th { padding: 10px 12px; color: #6f7e7a; font-size: 9px; letter-spacing: .12em; }
+tbody td { padding: 9px 12px; color: var(--ink-2); font-size: 12px; }
+tbody tr:hover { background: var(--blue-dim); }
+.pie-row, .rule-card { border-color: var(--border); border-radius: 8px; background: #fbfcfc; }
+.alert { border-radius: 9px; font-size: 12px; }
+.food-status { border-radius: 9px; font-size: 13px; }
+.food-img { border-radius: 9px; }
+
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(67, 138, 125, .32); outline-offset: 2px; }
+
+@media (max-width: 1040px) { .main-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .wrapper { padding: 20px 16px 48px; }
+  .header { align-items: flex-start; margin-bottom: 14px; padding: 22px; border-radius: 8px; }
+  .header-date { align-self: flex-start; }
+  .tab-nav { flex-wrap: nowrap; justify-content: flex-start; gap: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-nav-btn { min-width: max-content; flex: 0 0 auto; padding-inline: 13px; }
+  .main-grid { gap: 14px; }
+  .panel { padding: 19px; }
+  .right-col { gap: 13px; }
+  .charts-row, .loan-charts-row { grid-template-columns: 1fr; }
+  .chart-wrap { height: 230px; }
+}
+@media (max-width: 480px) {
+  .wrapper { padding: 14px 12px 38px; }
+  .header { flex-direction: column; gap: 12px; padding: 20px 18px; }
+  .header-sub { max-width: 34ch; font-size: 12px; }
+  .header-date { align-self: flex-start; padding: 6px 9px; }
+  .tab-nav { margin-bottom: 15px; }
+  .tab-nav-btn { min-height: 39px; padding-inline: 11px; font-size: 12px; }
+  .main-grid { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  .panel, .right-col, .tab-content { min-width: 0; }
+  .row2, .row3 { grid-template-columns: minmax(0, 1fr); }
+  .iw, .iw input, .iw select { min-width: 0; }
+  .panel { padding: 16px; }
+  .panel-head { margin-bottom: 16px; padding-bottom: 13px; }
+  .stat { min-height: 91px; padding: 13px; }
+  .stat-grid { gap: 8px; }
+  .stat-value { font-size: clamp(1.08rem, 5vw, 1.35rem); }
+  .chart-wrap { height: 210px; }
+  .budget-bar-row { grid-template-columns: 90px minmax(40px, 1fr) 72px; gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body>
@@ -294,9 +526,9 @@ input[type=number]{-moz-appearance:textfield}
 <!-- HEADER -->
 <div class="header">
   <div>
-    <div class="eyebrow">Investeringsanalys · Sverige 2026</div>
-    <h1>Finansiell <em>Kalkylator</em></h1>
-    <p class="header-sub">Ränta-på-ränta · Bolån · Budget &amp; sparande · Hyra vs äga · Matskanning</p>
+    <div class="eyebrow">SWE CALC · EKONOMI &amp; BOENDE</div>
+    <h1>Kalkylator för privatekonomi</h1>
+    <p class="header-sub">Planera investeringar, boende och vardagsekonomi på samma plats.</p>
   </div>
   <div class="header-date" id="hdate"></div>
 </div>
